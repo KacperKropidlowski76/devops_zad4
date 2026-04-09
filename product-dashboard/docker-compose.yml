@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  backend:
+    image: kacperkropa76/backend:zad4v1
+    environment:
+      - INSTANCE_ID=backend-1
+    networks:
+      - internal
+
+  frontend:
+    image: kacperkropa76/frontend:zad4v1
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - internal
+
+networks:
+  internal:
+    driver: bridge

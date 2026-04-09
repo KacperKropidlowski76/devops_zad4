@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stats</title>
+</head>
+<body>
+  <h2>Stats</h2>
+  <div id="stats"></div>
+
+  <script>
+    fetch("/api/stats")
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById("stats").innerHTML =
+          `Count: ${data.count}<br>Instance: ${data.instance}`;
+      });
+  </script>
+</body>
+</html>
